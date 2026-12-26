@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fafafa" />
+  <meta
+    name="description"
+    content="Arsip editorial analisis debut dan performa karier grup K-Pop lintas generasi berdasarkan YouTube Views, Music Show Wins, dan Album Sales."
+  />
+  <title>Dashboard Analisis Debut &amp; Kesuksesan Grup K-Pop</title>
+
+  <!-- Inline SVG favicon minimal (1 aksen pink editorial) agar tidak memicu 404 -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111114'/%3E%3Cpath d='M16 46V30h8v16h-8zm12 0V18h8v28h-8zm12 0V25h8v21h-8z' fill='%23ffffff'/%3E%3Crect x='28' y='18' width='8' height='28' fill='%23e11d74'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografi: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Sticky Editorial Ticker Bar -->
+  <div class="ticker-bar" role="region" aria-label="Ringkasan berjalan arsip K-Pop">
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrackPrimary">
+        <span class="ticker-item"><span class="ticker-dot"></span>ARSIP DEBUT K-POP &bull; 1996–2025</span>
+        <span class="ticker-sep" aria-hidden="true">/</span>
+        <span class="ticker-item">YOUTUBE VIEWS &bull; MUSIC SHOW WINS &bull; ALBUM SALES</span>
+        <span class="ticker-sep" aria-hidden="true">/</span>
+      </div>
+      <div class="ticker-track" id="tickerTrackClone" aria-hidden="true">
+        <span class="ticker-item"><span class="ticker-dot"></span>ARSIP DEBUT K-POP &bull; 1996–2025</span>
+        <span class="ticker-sep">/</span>
+        <span class="ticker-item">YOUTUBE VIEWS &bull; MUSIC SHOW WINS &bull; ALBUM SALES</span>
+        <span class="ticker-sep">/</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Header Editorial Terbuka -->
+    <header class="hero-header">
+      <div class="hero-content">
+        <h1 class="hero-title">Dashboard Analisis Debut &amp; Kesuksesan Grup K-Pop</h1>
+        <p class="hero-subtitle">
+          Perbandingan performa karier grup K-Pop lintas generasi lewat jumlah tayang
+          <strong>YouTube</strong> organik, kemenangan acara musik, dan penjualan album fisik.
+        </p>
+      </div>
+    </header>
+
+    <!-- Bar Filter & Metrik -->
+    <section class="controls-bar" aria-label="Filter generasi dan pilihan metrik">
+      <div class="control-group control-group-gen">
+        <div class="control-label-row">
+          <span class="control-label" id="genFilterLabel">Generasi</span>
+          <button
+            type="button"
+            id="resetFilterBtn"
+            class="reset-filter-btn is-hidden"
+            aria-label="Reset filter generasi ke Semua"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Reset
+          </button>
+        </div>
+
+        <div class="filter-scroll-shell">
+          <div
+            class="segmented-control"
+            id="generationFilters"
+            role="group"
+            aria-labelledby="genFilterLabel"
+          >
+            <button type="button" class="filter-pill is-active" data-gen="ALL" aria-pressed="true">
+              Semua
+            </button>
+            <button type="button" class="filter-pill" data-gen="Gen 2" aria-pressed="false">
+              Gen 2 <span class="pill-era">2003–2011</span>
+            </button>
+            <button type="button" class="filter-pill" data-gen="Gen 3" aria-pressed="false">
+              Gen 3 <span class="pill-era">2012–2017</span>
+            </button>
+            <button type="button" class="filter-pill" data-gen="Gen 4" aria-pressed="false">
+              Gen 4 <span class="pill-era">2018–2022</span>
+            </button>
+            <button type="button" class="filter-pill" data-gen="Gen 5" aria-pressed="false">
+              Gen 5 <span class="pill-era">2023–2025</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group control-group-select">
+        <label class="control-label" for="metricSelect">Metrik</label>
+        <div class="select-wrapper">
+          <select id="metricSelect" class="metric-select" aria-label="Pilih metrik performa">
+            <option value="youtube_views" selected>YouTube Views</option>
+            <option value="music_show_wins">Music Show Wins</option>
+            <option value="physical_sales">Album Sales</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Banner -->
+    <div id="statusNotice" class="status-notice is-hidden" role="status" aria-live="polite"></div>
+
+    <!-- Konten Utama -->
+    <main class="dashboard-main">
+      <!-- Baris KPI -->
+      <section class="kpi-grid" aria-label="Ringkasan indikator utama">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Grup</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTotalGroups">–</div>
+          <p class="kpi-subtext" id="kpiGroupBreakdown">Memuat komposisi…</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Music Show Wins</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTotalWins">–</div>
+          <p class="kpi-subtext" id="kpiAvgWins">Memuat rata-rata…</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Views Tertinggi</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value kpi-value-text" id="kpiTopGroup">–</div>
+          <p class="kpi-subtext" id="kpiTopGroupViews">Memuat capaian YouTube…</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Rentang Debut</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiYearRange">–</div>
+          <p class="kpi-subtext" id="kpiYearSpan">Memuat rentang…</p>
+        </article>
+      </section>
+
+      <!-- Ringkasan Dinamis -->
+      <section class="insight-strip" aria-label="Ringkasan data aktif">
+        <span class="insight-pill">Ringkasan</span>
+        <p id="dynamicInsightText" class="insight-text">
+          Menghitung ringkasan performa…
+        </p>
+      </section>
+
+      <!-- Visualisasi 1: Bar Chart + Pie Chart -->
+      <section class="charts-grid-primary" aria-label="Perbandingan grup dan proporsi generasi">
+        <article class="card chart-card">
+          <div class="card-header">
+            <div class="card-heading-block">
+              <h2 class="card-title" id="barChartTitle">Top 10 Grup — YouTube Views</h2>
+              <p class="card-subtitle" id="barChartSubtitle">Cakupan: Semua Generasi</p>
+            </div>
+            <span class="metric-chip" id="barMetricChip">YouTube Views</span>
+          </div>
+          <div class="canvas-wrapper canvas-wrapper-bar">
+            <canvas
+              id="topGroupsChart"
+              role="img"
+              aria-label="Bar chart perbandingan Top 10 grup K-Pop berdasarkan metrik terpilih"
+            ></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-header">
+            <div class="card-heading-block">
+              <h2 class="card-title" id="pieChartTitle">Komposisi Grup per Generasi</h2>
+              <p class="card-subtitle" id="pieChartSubtitle">Distribusi seluruh dataset</p>
+            </div>
+          </div>
+          <div class="canvas-wrapper canvas-wrapper-pie">
+            <canvas
+              id="generationPieChart"
+              role="img"
+              aria-label="Pie chart proporsi komposisi grup K-Pop berdasarkan generasi"
+            ></canvas>
+          </div>
+          <p class="chart-footnote" id="pieChartHint">
+            Klik irisan diagram untuk memfilter generasi.
+          </p>
+        </article>
+      </section>
+
+      <!-- Visualisasi 2: Line Chart -->
+      <section class="charts-grid-secondary" aria-label="Tren historis per tahun debut">
+        <article class="card chart-card">
+          <div class="card-header card-header-wrap">
+            <div class="card-heading-block">
+              <h2 class="card-title" id="lineChartTitle">Jumlah Debut Grup per Tahun</h2>
+              <p class="card-subtitle" id="lineChartSubtitle">Distribusi tahunan pada Semua Generasi</p>
+            </div>
+            <div class="mini-toggle" id="lineModeToggle" role="group" aria-label="Mode tren garis">
+              <button type="button" class="mini-toggle-btn is-active" data-mode="count" aria-pressed="true">
+                Jumlah Debut
+              </button>
+              <button type="button" class="mini-toggle-btn" data-mode="average" aria-pressed="false">
+                Rata-rata
+              </button>
+            </div>
+          </div>
+          <div class="canvas-wrapper canvas-wrapper-line">
+            <canvas
+              id="debutTrendChart"
+              role="img"
+              aria-label="Line chart tren jumlah debut atau rata-rata performa per tahun debut"
+            ></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tabel Top 10 + Catatan Metodologi -->
+      <section class="bottom-grid" aria-label="Daftar Top 10 grup dan catatan metodologi">
+        <article class="table-section">
+          <div class="card-header card-header-wrap">
+            <div class="card-heading-block">
+              <h2 class="card-title" id="tableTitle">Daftar Top 10 Grup</h2>
+              <p class="card-subtitle" id="tableSubtitle">Diurutkan berdasarkan YouTube Views</p>
+            </div>
+            <span class="table-scroll-hint" aria-hidden="true">Geser tabel &rarr;</span>
+          </div>
+          <div class="table-scroll" tabindex="0" aria-label="Tabel rincian Top 10 grup yang dapat digeser horizontal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="sticky-col sticky-col-rank">#</th>
+                  <th scope="col" class="sticky-col sticky-col-group">Grup</th>
+                  <th scope="col">Agensi</th>
+                  <th scope="col">Debut</th>
+                  <th scope="col">Gen</th>
+                  <th scope="col" class="num-col">YouTube Views</th>
+                  <th scope="col" class="num-col">Wins</th>
+                  <th scope="col" class="num-col">Album Sales</th>
+                </tr>
+              </thead>
+              <tbody id="topGroupsTableBody">
+                <tr>
+                  <td colspan="8" class="table-empty">Memuat data…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="note-section" aria-label="Catatan metodologi dan atribut astrologi">
+          <h2 class="card-title">Catatan Metodologi</h2>
+          <p class="note-paragraph">
+            Pengelompokan generasi mengikuti tahun debut resmi: Gen 2 (2003–2011), Gen 3 (2012–2017),
+            Gen 4 (2018–2022), dan Gen 5 (2023–2025).<span id="gen1Footnote"></span>
+          </p>
+
+          <div class="note-divider"></div>
+
+          <h3 class="note-subheading">Catatan Astrologi (Opsional)</h3>
+          <p class="note-paragraph">
+            Dataset sumber Kaggle memuat atribut zodiak tanggal debut (<code>sun_sign</code>,
+            <code>moon_phase</code>, <code>time_reliability</code>) yang dicatat sekadar sebagai
+            konteks tambahan, bukan faktor penentu performa.
+          </p>
+          <ul class="astro-mini-list" id="astroSummaryList">
+            <li>Memuat ringkasan…</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Visualisasi Data &mdash; Pertemuan 14</p>
+      <p class="footer-note">
+        Data: <code>data/kpop_debut.csv</code> (fallback: <code>data/kpop_debut_sample.json</code>)
+      </p>
+    </footer>
+  </div>
+
+  <!-- Chart.js via CDN (versi stabil 4.4.7) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
