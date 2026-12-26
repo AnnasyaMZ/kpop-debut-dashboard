@@ -53,7 +53,7 @@ Dashboard ini dirancang untuk membantu pengguna memahami lanskap kesuksesan grup
 
 ## Link & Pengujian
 - **GitHub Repository:** https://github.com/AnnasyaMZ/kpop-debut-dashboard
-- **Vercel Deployment (URL Publik):** https://kpop-debut-dashboard.vercel.app *(ganti jika URL domain publik dari Vercel berbeda)*
+- **Vercel Deployment (URL Publik):** https://kpop-debut-dashboard.vercel.app
 - **Uji Tampilan:** Diverifikasi pada browser desktop dan smartphone, termasuk *scroll* horizontal pada filter generasi dan tabel.
 
 ## Menjalankan Secara Lokal
